@@ -1,24 +1,40 @@
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Header from "./Header";
+import HeroSection from "./HeroSection";
+import ProductSections from "./ProductSections"; 
+import Footer from "./Footer"; // 1. Footer-ah import pannunga
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <div className="min-h-screen bg-[#fdfdfb]">
+        {/* Header - Fixed across all pages */}
+        <Header />
+        
+        <main>
+          <Routes>
+            {/* Home Page Route */}
+            <Route 
+              path="/" 
+              element={
+                <>
+                  <HeroSection />
+                  {/* Unga New Launches, Instagram, Wall of Love sections */}
+                  <ProductSections />
+                </>
+              } 
+            />
+            
+            {/* Future pages inga add pannikalam */}
+            {/* <Route path="/about" element={<AboutPage />} /> */}
+          </Routes>
+        </main>
+
+        {/* 2. Footer-ah inga add panniten - Idhu ella page-layum theriyeum */}
+        <Footer />
+      </div>
+    </Router>
   );
 }
 
